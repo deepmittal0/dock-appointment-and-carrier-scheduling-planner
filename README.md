@@ -1,5 +1,7 @@
 # Dock Appointment and Carrier Scheduling Planner
 
+![Two trucks, one dock Compare appointments at the same dock and measure the minutes their time windows overlap. first: A   ·   second: B   ·   overlap minutes: 20](assets/project-illustration.jpg)
+
 **Portfolio project #11**  
 **Target roles:** Operations  
 **Suggested stack:** Python, SQL
