@@ -1,13 +1,27 @@
 # Dock Appointment and Carrier Scheduling Planner
 
-![Two trucks, one dock Compare appointments at the same dock and measure the minutes their time windows overlap. first: A   ·   second: B   ·   overlap minutes: 20](assets/project-illustration.jpg)
+![Project illustration](assets/project-illustration.jpg)
 
-**Portfolio project #11**  
-**Target roles:** Operations  
-**Suggested stack:** Python, SQL
+Detect overlapping carrier appointments and propose conflict-free forward shifts on the assigned dock.
 
-## Status
-Starter scaffold. Define requirements, implement the core workflow, add tests, document setup and limitations, and include only results you have actually measured.
+## Problem and solution
+Dock conflicts cause delays. Appointments are represented as half-open intervals in minutes since midnight. A deterministic greedy scheduler preserves duration and avoids double-booking.
 
-## Data and security
-Use synthetic or authorized data only. Keep API keys in environment variables and do not commit credentials or personal/confidential data.
+```mermaid
+flowchart LR
+ A[Bookings] --> B[Interval validation]
+ B --> C[Overlap calculation]
+ C --> D[Greedy rescheduling]
+ D --> E[CSV report]
+```
+
+## Quick start
+```bash
+python dock_scheduler.py
+python -m unittest discover -s tests
+```
+
+Output: `reports/rescheduled.csv`. Python 3.11+; standard library only.
+
+## Limitations
+Synthetic bookings only. The scheduler does not optimize carrier preferences, dock operating hours or travel constraints. Gantt chart export is a future enhancement.
